@@ -155,8 +155,6 @@
         applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
       });
     }
-    var aiBtn = $('#ai-btn');
-    if (aiBtn) aiBtn.addEventListener('click', function () { window.CN.ai.open(); });
   }
 
   window.CN = window.CN || {};

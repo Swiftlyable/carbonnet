@@ -176,19 +176,6 @@
 
     $('#paper-wrap').hidden = false;
 
-    /* AI 助手上下文（BYOK，仅注入到面板） */
-    $('#pp-ai-btn').addEventListener('click', function () {
-      window.CN.ai.setContext({
-        title: p.title,
-        authors: p.authors,
-        journal: p.journal,
-        year: p.year,
-        doi: p.doi,
-        citations: p.citations,
-        abstract: p.abstract,
-      });
-      window.CN.ai.quick('请基于当前上下文论文，用中文总结：1) 研究问题 2) 材料体系与制备方法 3) 关键结果与性能 4) 局限。分点作答，引用数据注明来源。');
-    });
   }
 
   function notFound(msg) {

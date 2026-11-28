@@ -1,0 +1,55 @@
+/* CarbonNet reading atlas */
+:root {
+  --bg:#141914; --bg-soft:#191f19; --surface:#202820; --text:#e0e5da;
+  --text:#f4f5e9; --text-2:#b1bbaa; --text-3:#97a18f;
+  --line:#344033; --line-strong:#53634d; --accent:#c2ed87;
+  --accent-dim:#bfed8314; --accent-glow:#a8cf7266; --on-accent:#142111;
+  --primary:#c2ed87; --primary-hover:#d3f6a4; --on-primary:#172210;
+  --c1:#c2ed87; --c2:#8bb6c3; --text-2:#afbcac; --line:#435141;
+}
+[data-theme="light"] {
+  --bg:#f3f3e9; --bg-soft:#f9f9f2; --surface:#fffff8; --text:#20271f;
+  --text:#303a2d; --text-2:#4f5e4b; --text-3:#596453; --line:#cdd2c2;
+  --accent:#426522; --accent-dim:#62814315; --accent-glow:#879c6a80;
+  --primary:#344b24; --primary-hover:#24371a; --on-primary:#fff; --c1:#55803a;
+}
+body, [data-theme="light"] body { background-image:none; }
+.brand .logo { background:transparent; border:0; width:32px; }
+.brand .logo img { width:32px; }
+.kpi .kpi-num, .papers .num, .paper-item .rank {font-family:var(--font-display);}
+.cover {
+  background:#131814; color:#eff1e4; display:grid; grid-template-columns:1.05fr 1fr;
+  align-items:center; position:relative; isolation:isolate; overflow:hidden;
+  min-height:450px; margin-top:4px; border:1px solid #394536; border-radius:18px;
+}
+.cover-copy {padding:clamp(30px,4.3vw,70px); padding-right:0; z-index:1;}
+.cover-copy .eyebrow {color:#bfed88; font-size:11px; letter-spacing:.16em;}
+.cover h1 {font-size:clamp(2rem,4.2vw,4rem); letter-spacing:-.045em; line-height:1.18; color:#f0f2e6; margin:24px 0 18px;}
+.cover h1 span {color:#c2ed87;}
+.cover-copy>p:not(.eyebrow) {max-width:31em; color:#bec7b6;}
+.cover .hero-actions {align-items:center;}
+.cover .btn-primary {background:#c2ed87; color:#192115; border-color:#c2ed87;}
+.cover .secondary {color:#e1ebd7; padding:9px 4px;}
+.cover figure { margin:0; align-self:stretch; display:grid; place-content:center; position:relative; }
+.cover figure img {width:100%; height:auto;}
+.cover figcaption {position:absolute; bottom:15px; right:20px; color:#acbba0; font:11px var(--font-mono);}
+.guide-tools,.guide-actions {display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+.guide-actions {justify-content:space-between; margin-top:auto; padding-top:18px; border-top:1px solid var(--line);}
+.guide-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.guide-card {display:flex; flex-direction:column; padding:clamp(20px,3vw,36px);}
+.guide-card h2 {font-size:1.45rem; letter-spacing:-.025em;}
+.guide-card details {color:var(--text-2);margin:0 0 20px;}
+.guide-card summary {cursor:pointer; color:var(--accent);}
+.guide-card details p {margin:10px 0;}
+.guide-source {font-family:var(--font-display); color:var(--text-2); line-height:1.4;}
+#guideCount {margin:18px 0;color:var(--text-2);}
+@media(max-width:760px) {
+ .cover {grid-template-columns:1fr;min-height:0;}
+ .cover-copy {padding:30px 24px 4px;}
+ .cover figure {height:230px;}
+ .cover figure img {height:225px; width:auto;}
+ .cover h1 {margin:16px 0;}
+ .guide-list {grid-template-columns:1fr;}
+}
+
+.cover-wrap{padding-top:24px;} .cover .hero-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:26px;} .cover-copy .eyebrow,.guide-card .eyebrow{font-family:var(--font-mono);} .guide-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;gap:12px;} .guide-title{margin:28px 0 16px;} .guide-intro{margin-bottom:24px;} .kpi-value{font-family:var(--font-display);} .guide-source{overflow-wrap:anywhere;}

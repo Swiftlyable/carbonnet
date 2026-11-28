@@ -302,7 +302,6 @@
   /* ---------------- 启动 ---------------- */
   function boot() {
     var st = window.CN.stats();
-    $('#hero-count').textContent = st.total + ' 篇文献';
     countUp($('#kpi-papers'), st.total, function (n) { return String(n); });
     countUp($('#kpi-citations'), st.citations, compact);
     $('#kpi-years').textContent = st.yearMin + '–' + st.yearMax;

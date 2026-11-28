@@ -11,8 +11,8 @@
 - 文献库 `library.html`：搜索 / 多维筛选 / CSV 导出 / 分页 / 行错峰入场
 - 数据面板 `dashboard.html`：年度趋势 / 期刊 / 热力图 / 被引分布 / 散点 / Treemap
 - 论文详情 `paper.html`：`?id=` / `?doi=` 定位，完整元信息 + 中英摘要 + 相似文献
-- 关于 `about.html`：理念 / 数据管线 / BYOK 隐私 / 工程铁律
-- AI 助手（全站）：BYOK，密钥仅存 localStorage，浏览器直连 `api.siliconflow.cn`
+- 关于 `about.html`：理念 / 数据管线 / 本地收藏 / 工程铁律
+- 文献导读 `reading.html`：8 篇中文导读，支持按研究主题过滤和本地收藏。
 
 ## 目录
 
@@ -20,7 +20,7 @@
 index.html taxonomy.html graph.html library.html dashboard.html paper.html about.html
 assets/
   css/    tokens.css（设计令牌，改这里=全站换肤）+ 各页样式
-  js/     data.js（查询 API）、core.js（主题/chartTheme/动效退役）、ai.js（BYOK）、各页脚本
+  js/     data.js（查询 API）、core.js（主题/chartTheme/动效退役）、ai.js（文献导读）、各页脚本
   vendor/echarts/echarts.min.js   # 本地 vendored，不引 CDN
   fonts/  # Space Grotesk + DM Mono woff2，本地打包
 data/     papers.js / papers.json（OpenAlex 数据）、taxonomy.js（人工本体树）
@@ -37,9 +37,9 @@ scripts/  fetch-openalex.js（数据管线，Node 18+，零依赖）
    操作排队、抬起后冲刷）；点击导航 = click 事件（位移<6px 校验）+ pointerup 位移<6px
    兜底命中，拖拽(>6px)不导航。
 4. **防 XSS**：文献数据渲染一律 `textContent`/`createElement`，禁止拼接 `innerHTML`。
-5. **AI BYOK**：密钥只存浏览器 localStorage，直连硅基流动，密钥绝不进仓库，不引第三方脚本。
+5. **本地阅读**：文献、图表与字体随站点分发。
 6. **零第三方请求**：ECharts 与字体本地打包，运行时只访问本站文件；站点 CSP
-   `script-src 'self'`（无内联脚本），仅 AI 助手按用户操作放行 `api.siliconflow.cn`。
+   `script-src 'self'`（无内联脚本），脚本连接仅限本站。
 7. **提交纪律**：push 前先 `git fetch` + `rebase origin/main`。
 8. **UTF-8 编码纪律**：所有文件一律 UTF-8 无 BOM；编辑/校验禁用 GBK 默认编码工具
    （如 PowerShell 5.1 的 `Get-Content` 会误读中文），提交前自查无乱码。
